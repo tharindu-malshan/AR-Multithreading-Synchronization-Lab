@@ -27,3 +27,12 @@ Thumbs.db
 *.unitypackage
 *.apk
 *.aab
+
+# Unity temporary files
+.utmp/
+
+# Unity backup folders
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# Visual Studio configuration
+.vsconfig

@@ -60,6 +60,8 @@ public GameObject module5OpenChallengeButton;
     private void Start()
     {
         OpenModuleMenu();
+        if (moduleSelectionPanel != null)
+            LabWelcomeScreen.Show(moduleSelectionPanel);
     }
 
     public void SelectModule(int moduleNumber)

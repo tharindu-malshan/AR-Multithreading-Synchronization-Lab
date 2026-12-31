@@ -96,6 +96,7 @@ public class ThreadSimulationManager : MonoBehaviour
         {
             case ThreadState.New:
                 SetState(ThreadState.Ready);
+                LabProgress.Advance(1, 25);
                 break;
 
             case ThreadState.Ready:
@@ -104,6 +105,7 @@ public class ThreadSimulationManager : MonoBehaviour
 
             case ThreadState.Running:
                 SetState(ThreadState.Terminated);
+                LabProgress.Advance(1, 50);
                 break;
 
             case ThreadState.Waiting:

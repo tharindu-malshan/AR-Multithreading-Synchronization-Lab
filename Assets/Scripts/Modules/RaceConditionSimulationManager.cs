@@ -68,6 +68,7 @@ public class RaceConditionSimulationManager : MonoBehaviour
             ExecuteRaceConditionStep();
 
         currentStep++;
+        LabProgress.Advance(3, currentStep == 6 ? 50 : 25);
         UpdateDisplay();
 
         AnimateCurrentStep();

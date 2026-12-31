@@ -34,6 +34,7 @@ public class Module2UIController : MonoBehaviour
         if (!FindSimulation()) return;
 
         simulation.ResetSimulation();
+        LabProgress.Advance(2, 25);
 
         Debug.Log("Module 2 simulation started.");
     }

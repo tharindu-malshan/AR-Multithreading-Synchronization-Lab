@@ -33,7 +33,10 @@ public class Module3UIController : MonoBehaviour
         RaceConditionSimulationManager sim = GetManager();
 
         if (sim != null)
+        {
             sim.ResetSimulation();
+            LabProgress.Advance(3, 25);
+        }
         else
             Debug.LogWarning("Place the AR Lab first!");
     }

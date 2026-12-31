@@ -38,7 +38,10 @@ public class Module5UIController : MonoBehaviour
         SemaphoreSimulationManager manager = FindManager();
 
         if (manager != null)
+        {
             manager.ResetSimulation();
+            LabProgress.Advance(5, 25);
+        }
         else
             Debug.LogWarning("Place the AR Lab first.");
     }

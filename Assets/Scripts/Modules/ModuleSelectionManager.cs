@@ -48,6 +48,7 @@ public GameObject module4OpenChallengeButton;
 
 [Header("Module 5 UI")]
 public GameObject module5ControlPanel;
+public GameObject module5ChallengePanel;
 
 [Header("Module 5 Code Panel")]
 public GameObject module5CodePanel;
@@ -59,6 +60,12 @@ public GameObject module5OpenChallengeButton;
 
     private void Start()
     {
+        LabProgress.ImportScores();
+        if (moduleSelectionPanel != null)
+        {
+            moduleSelectionPanel.SetActive(false);
+            moduleSelectionPanel = LabDashboard.Create(moduleSelectionPanel.transform.parent, this);
+        }
         OpenModuleMenu();
         if (moduleSelectionPanel != null)
             LabWelcomeScreen.Show(moduleSelectionPanel);
@@ -73,6 +80,7 @@ public GameObject module5OpenChallengeButton;
         }
 
         currentModule = moduleNumber;
+        LabProgress.Select(moduleNumber);
 
         string moduleName = moduleNumber switch
         {
@@ -171,6 +179,8 @@ if (module4OpenChallengeButton != null)
     public void OpenModuleMenu()
     {
         currentModule = 0;
+        if (module5ChallengePanel != null)
+            module5ChallengePanel.SetActive(false);
 
         // Show module selection menu
         if (moduleSelectionPanel != null)

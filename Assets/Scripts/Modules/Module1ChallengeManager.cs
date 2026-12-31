@@ -27,17 +27,21 @@ public class Module1ChallengeManager : MonoBehaviour
     {
         "Which state comes immediately after NEW?",
         "Which state means a thread is executing?",
-        "What happens after a thread completes its task?"
+        "What happens after a thread completes its task?",
+        "Which state describes a thread before it starts?",
+        "Which state can the CPU scheduler select for execution?"
     };
 
     private readonly string[,] answers =
     {
         { "RUNNING", "READY", "WAITING", "TERMINATED" },
         { "NEW", "READY", "RUNNING", "WAITING" },
-        { "READY", "RUNNING", "NEW", "TERMINATED" }
+        { "READY", "RUNNING", "NEW", "TERMINATED" },
+        { "READY", "RUNNING", "NEW", "TERMINATED" },
+        { "READY", "NEW", "RUNNING", "TERMINATED" }
     };
 
-    private readonly int[] correctAnswers = { 1, 2, 3 };
+    private readonly int[] correctAnswers = { 1, 2, 3, 2, 0 };
 
     public void OpenChallenge()
     {
@@ -81,6 +85,7 @@ public class Module1ChallengeManager : MonoBehaviour
             return;
 
         answered = true;
+        if (currentQuestion == 0) LabProgress.Attempt(1);
 
         bool correct =
             answerIndex == correctAnswers[currentQuestion];
@@ -125,6 +130,7 @@ public class Module1ChallengeManager : MonoBehaviour
 
         if (currentQuestion >= questions.Length)
         {
+            LabProgress.Finish(1, score, OpenChallenge);
             feedbackText.text =
                 "Challenge completed! Final score: " +
                 score + " / " + questions.Length;

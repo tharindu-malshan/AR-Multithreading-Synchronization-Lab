@@ -39,6 +39,7 @@ public class Module4UIController : MonoBehaviour
         if (manager != null)
         {
             manager.ResetSimulation();
+            LabProgress.Advance(4, 25);
             Debug.Log("Module 4: Mutex simulation started.");
         }
         else

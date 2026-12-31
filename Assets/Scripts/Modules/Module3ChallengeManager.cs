@@ -196,6 +196,7 @@ public class Module3ChallengeManager : MonoBehaviour
             return;
 
         answered = true;
+        if (currentQuestion == 0) LabProgress.Attempt(3);
 
         bool correct =
             selectedIndex == correctAnswers[currentQuestion];
@@ -261,6 +262,7 @@ public class Module3ChallengeManager : MonoBehaviour
 
         if (currentQuestion >= questions.Length)
         {
+            LabProgress.Finish(3, score, OpenChallenge);
             FinishChallenge();
         }
         else

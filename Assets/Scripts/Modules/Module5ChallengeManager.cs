@@ -120,6 +120,7 @@ public class Module5ChallengeManager : MonoBehaviour
             if (answerButtons[i] == null)
                 continue;
 
+            answerButtons[i].gameObject.SetActive(true);
             answerButtons[i].interactable = true;
 
             TMP_Text buttonText =
@@ -156,6 +157,7 @@ public class Module5ChallengeManager : MonoBehaviour
             return;
 
         answered = true;
+        if (currentQuestion == 0) LabProgress.Attempt(5);
 
         bool isCorrect =
             selectedIndex == correctAnswers[currentQuestion];
@@ -200,6 +202,7 @@ public class Module5ChallengeManager : MonoBehaviour
 
         if (currentQuestion >= questions.Length)
         {
+            LabProgress.Finish(5, score, OpenChallenge);
             ShowFinalResult();
         }
         else

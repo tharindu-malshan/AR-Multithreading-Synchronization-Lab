@@ -73,6 +73,7 @@ if (highlighter != null)
             return;
 
         currentStep++;
+        LabProgress.Advance(4, currentStep == 7 ? 50 : 25);
 
         switch (currentStep)
         {

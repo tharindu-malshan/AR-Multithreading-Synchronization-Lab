@@ -158,6 +158,7 @@ public class Module2ChallengeManager : MonoBehaviour
             return;
 
         answered = true;
+        if (currentQuestion == 0) LabProgress.Attempt(2);
 
         bool correct =
             selectedAnswer == correctAnswers[currentQuestion];
@@ -207,6 +208,7 @@ public class Module2ChallengeManager : MonoBehaviour
 
         if (currentQuestion >= questions.Length)
         {
+            LabProgress.Finish(2, score, OpenChallenge);
             FinishChallenge();
             return;
         }

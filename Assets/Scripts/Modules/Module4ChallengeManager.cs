@@ -161,6 +161,7 @@ public class Module4ChallengeManager : MonoBehaviour
             return;
 
         answered = true;
+        if (currentQuestion == 0) LabProgress.Attempt(4);
 
         bool isCorrect =
             answerIndex == correctAnswers[currentQuestion];
@@ -210,6 +211,7 @@ public class Module4ChallengeManager : MonoBehaviour
 
         if (currentQuestion >= questions.Length)
         {
+            LabProgress.Finish(4, score, OpenChallenge);
             FinishQuiz();
         }
         else

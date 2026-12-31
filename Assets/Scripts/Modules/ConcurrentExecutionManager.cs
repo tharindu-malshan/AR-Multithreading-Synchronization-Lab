@@ -114,6 +114,7 @@ if (codeHighlighter != null)
 }
 
     currentStep++;
+    LabProgress.Advance(2, currentStep == 4 ? 50 : 25);
 
     Debug.Log(
         "Thread " + activeThread +

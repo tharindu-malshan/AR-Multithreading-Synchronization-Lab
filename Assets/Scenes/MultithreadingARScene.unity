@@ -2029,6 +2029,7 @@ MonoBehaviour:
   module4ChallengePanel: {fileID: 1697400634}
   module4OpenChallengeButton: {fileID: 1009251409}
   module5ControlPanel: {fileID: 946529533}
+  module5ChallengePanel: {fileID: 933196179}
   module5CodePanel: {fileID: 966298766}
   module5OpenChallengeButton: {fileID: 1871106839}
 --- !u!4 &166079014
